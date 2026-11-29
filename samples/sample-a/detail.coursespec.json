@@ -1,0 +1,687 @@
+{
+  "coursespec": "0.2",
+  "id": "edu4021-ai-learning-platform",
+  "version": "0.1.0",
+  "title": "AI 학습플랫폼 컨설팅",
+  "shortname": "EDU4021",
+  "language": "ko",
+  "timezone": "Asia/Seoul",
+  "summary": "학교 현장의 AI 학습플랫폼 도입 요구를 분석하고, 팀별 컨설팅 제안서를 설계·발표하는 전공선택 과목입니다.",
+  "outcomes": [
+    {"id": "clo1", "statement": "AI 학습플랫폼의 구성 요소와 교육적 활용 원리를 설명한다.", "level": "understand"},
+    {"id": "clo2", "statement": "학교 현장의 요구를 분석해 플랫폼 도입 요구사항을 도출한다.", "level": "analyze"},
+    {"id": "clo3", "statement": "팀별로 AI 플랫폼 도입 컨설팅 제안서를 설계하고 발표한다.", "level": "create"},
+    {"id": "clo4", "statement": "AI 활용의 윤리·개인정보 쟁점을 평가하고 대안을 제시한다.", "level": "evaluate"}
+  ],
+  "grading": {
+    "aggregation": "weighted_mean",
+    "categories": [
+      {"id": "attendance", "name": "출석", "weight": 10},
+      {"id": "midterm", "name": "중간고사", "weight": 20},
+      {"id": "team-project", "name": "팀 프로젝트", "weight": 40},
+      {"id": "assignment", "name": "과제", "weight": 15},
+      {"id": "final", "name": "기말고사", "weight": 15}
+    ]
+  },
+  "policies": {
+    "workload": {
+      "max_minutes_per_unit": 360
+    }
+  },
+  "units": [
+    {
+      "id": "w01",
+      "title": "오리엔테이션 — 과목 소개와 평가 안내",
+      "summary": "과목 개요와 평가 방식, 팀 프로젝트 흐름을 안내합니다.",
+      "opens_day": 1,
+      "items": [
+        {
+          "id": "w01-intro",
+          "type": "page",
+          "title": "오리엔테이션 — 과목 소개와 평가 안내",
+          "outcomes": ["clo1"],
+          "estimated_minutes": 30,
+          "content": "이 과목은 학교 현장의 AI 학습플랫폼 도입을 주제로 합니다.\n\n- **평가 비중**: 출석 10%, 중간고사 20%, 팀 프로젝트 40%, 과제 15%, 기말고사 15%\n- **수업 방식**: 짝수주는 비대면 팀 작업, 홀수주는 대면 수업입니다.\n- 8주차 중간고사, 15주차 기말고사와 최종 발표가 있습니다.",
+          "content_format": "markdown",
+          "completion": {"mode": "view"}
+        },
+        {
+          "id": "w01-self-intro",
+          "type": "discussion",
+          "title": "자기소개와 AI 학습도구 경험 나누기",
+          "outcomes": ["clo1"],
+          "estimated_minutes": 20,
+          "discussion": {"style": "general"},
+          "completion": {"mode": "posts", "posts": 1}
+        }
+      ]
+    },
+    {
+      "id": "w02",
+      "title": "팀 구성과 프로젝트 주제 탐색",
+      "summary": "팀을 구성하고 프로젝트 주제를 탐색합니다.",
+      "opens_day": 8,
+      "items": [
+        {
+          "id": "w02-team-charter",
+          "type": "assignment",
+          "title": "팀 구성 및 주제 탐색 메모",
+          "outcomes": ["clo2"],
+          "estimated_minutes": 90,
+          "due_day": 14,
+          "grading": {"max": 10, "category": "team-project"},
+          "submission": {"types": ["text"]},
+          "completion": {"mode": "submit"},
+          "extensions": {"univ": {"team_submission": true}}
+        },
+        {
+          "id": "w02-reading",
+          "type": "page",
+          "title": "읽기 — 학교 현장 요구 분석 방법",
+          "outcomes": ["clo2"],
+          "estimated_minutes": 40,
+          "content": "요구 분석의 기본 절차를 소개합니다.\n\n1. 대상 학교의 맥락 파악\n2. 이해관계자(교사·학생·관리자) 인터뷰\n3. 현행 도구와 격차 분석\n4. 우선순위 도출",
+          "content_format": "markdown",
+          "completion": {"mode": "view"}
+        }
+      ]
+    },
+    {
+      "id": "w03",
+      "title": "AI 학습플랫폼의 구성 요소",
+      "summary": "AI 학습플랫폼의 구성 요소와 교육적 활용 원리를 학습합니다.",
+      "opens_day": 15,
+      "items": [
+        {
+          "id": "w03-lecture",
+          "type": "page",
+          "title": "강의 — AI 학습플랫폼의 구성 요소",
+          "outcomes": ["clo1"],
+          "estimated_minutes": 45,
+          "content": "AI 학습플랫폼은 크게 **학습 데이터**, **모델**, **사용자 인터페이스**로 구성됩니다.\n\n- 학습 데이터: 학습 활동·응답·수행 이력\n- 모델: 개인화 추천, 진단, 채점\n- 인터페이스: 교사 대시보드, 학생 화면\n\n교육적 활용 원리는 개별화 학습, 형성평가 피드백, 데이터 기반 진단입니다.",
+          "content_format": "markdown",
+          "completion": {"mode": "view"}
+        },
+        {
+          "id": "w03-quiz",
+          "type": "quiz",
+          "title": "3주차 확인 퀴즈",
+          "outcomes": ["clo1"],
+          "estimated_minutes": 20,
+          "due_day": 21,
+          "quiz": {"time_limit_minutes": 15, "attempts": 2, "grade_method": "highest"},
+          "completion": {"mode": "view"},
+          "questions": [
+            {
+              "type": "multichoice",
+              "text": "AI 학습플랫폼의 구성 요소로 가장 적절한 묶음은?",
+              "outcomes": ["clo1"],
+              "choices": [
+                {"text": "학습 데이터, 모델, 사용자 인터페이스", "correct": true, "feedback": "맞습니다."},
+                {"text": "교실 청소 도구, 급식 메뉴, 등하교 노선"},
+                {"text": "지구본, 현미경, 분필"},
+                {"text": "도서관 좌석표, 시간표, 학급 문고"}
+              ]
+            },
+            {
+              "type": "multichoice",
+              "text": "교육적 활용 원리와 가장 거리가 먼 것은?",
+              "outcomes": ["clo1"],
+              "choices": [
+                {"text": "개별화 학습"},
+                {"text": "형성평가 피드백"},
+                {"text": "교사 일방적 강의 강화", "correct": true, "feedback": "맞습니다."},
+                {"text": "데이터 기반 진단"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w04",
+      "title": "학교 현장 요구 분석(1)",
+      "summary": "대상 학교의 요구를 관찰·인터뷰 계획으로 분석합니다.",
+      "opens_day": 22,
+      "items": [
+        {
+          "id": "w04-observation",
+          "type": "assignment",
+          "title": "학교 현장 요구 분석(1) — 관찰·인터뷰 계획",
+          "outcomes": ["clo2"],
+          "estimated_minutes": 120,
+          "due_day": 28,
+          "grading": {"max": 10, "category": "team-project"},
+          "submission": {"types": ["text"]},
+          "completion": {"mode": "submit"},
+          "extensions": {"univ": {"team_submission": true}}
+        },
+        {
+          "id": "w04-reading",
+          "type": "page",
+          "title": "읽기 — 요구사항 도출 기법",
+          "outcomes": ["clo2"],
+          "estimated_minutes": 40,
+          "content": "요구사항 도출 기법을 정리합니다.\n\n- 인터뷰, 설문, 관찰\n- 워크숍, 프로토타이핑\n- 문서 분석",
+          "content_format": "markdown",
+          "completion": {"mode": "view"}
+        }
+      ]
+    },
+    {
+      "id": "w05",
+      "title": "플랫폼 도입 요구사항 도출",
+      "summary": "수집한 요구를 정제해 도입 요구사항으로 도출합니다.",
+      "opens_day": 29,
+      "items": [
+        {
+          "id": "w05-lecture",
+          "type": "page",
+          "title": "강의 — 요구사항 분석과 도출",
+          "outcomes": ["clo2"],
+          "estimated_minutes": 45,
+          "content": "요구를 **기능 요구**와 **비기능 요구**로 나누고, 우선순위(MoSCoW)를 매깁니다.\n\n- 기능 요구: 무엇을 해야 하는가\n- 비기능 요구: 성능·보안·사용성\n- 우선순위: Must/Should/Could/Won't",
+          "content_format": "markdown",
+          "completion": {"mode": "view"}
+        }
+      ]
+    },
+    {
+      "id": "w06",
+      "title": "요구사항 분석 중간 보고",
+      "summary": "팀별 요구사항 분석 결과를 중간 보고서로 제출합니다.",
+      "opens_day": 36,
+      "items": [
+        {
+          "id": "w06-requirements",
+          "type": "assignment",
+          "title": "요구사항 분석 중간 보고서",
+          "outcomes": ["clo2"],
+          "estimated_minutes": 180,
+          "due_day": 42,
+          "grading": {"max": 100, "category": "team-project"},
+          "submission": {"types": ["file"], "max_files": 1},
+          "completion": {"mode": "submit"},
+          "extensions": {"univ": {"team_submission": true}},
+          "rubric": {
+            "name": "요구사항 분석 루브릭",
+            "criteria": [
+              {
+                "description": "현장 요구의 정확성",
+                "levels": [
+                  {"definition": "요구가 막연하고 근거가 없다", "score": 0},
+                  {"definition": "일부 요구에 근거가 있다", "score": 20},
+                  {"definition": "요구가 구체적이고 근거가 명확하다", "score": 40}
+                ]
+              },
+              {
+                "description": "우선순위 설정의 타당성",
+                "levels": [
+                  {"definition": "우선순위가 없다", "score": 0},
+                  {"definition": "기준이 불명확하다", "score": 15},
+                  {"definition": "기준이 명확하고 설득력 있다", "score": 30}
+                ]
+              },
+              {
+                "description": "문서 구성의 명확성",
+                "levels": [
+                  {"definition": "구성이 산만하다", "score": 0},
+                  {"definition": "구성이 대체로 명확하다", "score": 15},
+                  {"definition": "논리적이고 읽기 쉽다", "score": 30}
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "w07",
+      "title": "중간고사 대비 복습",
+      "summary": "중간고사 범위를 복습하고 질의응답합니다.",
+      "opens_day": 43,
+      "items": [
+        {
+          "id": "w07-review",
+          "type": "page",
+          "title": "중간고사 대비 복습 가이드",
+          "outcomes": ["clo1"],
+          "estimated_minutes": 60,
+          "content": "중간고사 범위(1~7주차)를 정리합니다.\n\n- AI 학습플랫폼의 구성 요소와 교육적 활용 원리\n- 학교 현장 요구 분석과 도입 요구사항 도출\n- 요구사항 우선순위 기법",
+          "content_format": "markdown",
+          "completion": {"mode": "view"}
+        },
+        {
+          "id": "w07-qa",
+          "type": "discussion",
+          "title": "중간고사 질의응답",
+          "outcomes": ["clo1"],
+          "estimated_minutes": 20,
+          "discussion": {"style": "qanda"},
+          "completion": {"mode": "posts", "posts": 1}
+        }
+      ]
+    },
+    {
+      "id": "w08",
+      "title": "중간고사",
+      "summary": "중간고사를 치릅니다.",
+      "opens_day": 50,
+      "items": [
+        {
+          "id": "w08-midterm",
+          "type": "quiz",
+          "title": "중간고사",
+          "outcomes": ["clo1"],
+          "estimated_minutes": 90,
+          "due_day": 56,
+          "grading": {"max": 100, "category": "midterm"},
+          "quiz": {"time_limit_minutes": 60, "attempts": 1, "grade_method": "highest"},
+          "completion": {"mode": "pass", "pass_grade": 60},
+          "questions": [
+            {
+              "type": "multichoice",
+              "text": "AI 학습플랫폼에서 '학습 데이터'가 수행하는 역할로 가장 적절한 것은?",
+              "outcomes": ["clo1"],
+              "choices": [
+                {"text": "학생의 학습 패턴을 분석해 개인화 추천을 만든다", "correct": true, "feedback": "맞습니다."},
+                {"text": "교실 좌석 배치를 자동으로 정한다"},
+                {"text": "급식 메뉴를 결정한다"},
+                {"text": "등하교 버스 노선을 설계한다"}
+              ]
+            },
+            {
+              "type": "multichoice",
+              "text": "적응형 학습(adaptive learning)의 핵심 원리는?",
+              "outcomes": ["clo1"],
+              "choices": [
+                {"text": "학생의 수행에 따라 난이도와 경로를 조정한다", "correct": true, "feedback": "맞습니다."},
+                {"text": "모든 학생에게 동일한 내용을 같은 속도로 제공한다"},
+                {"text": "교사의 수업을 영상으로 녹화한다"},
+                {"text": "성적을 학기 말에만 집계한다"}
+              ]
+            },
+            {
+              "type": "multichoice",
+              "text": "학습 분석 대시보드의 주요 목적은?",
+              "outcomes": ["clo1"],
+              "choices": [
+                {"text": "학습 현황을 시각화해 교수·학습 의사결정을 돕는다", "correct": true, "feedback": "맞습니다."},
+                {"text": "학생의 개인정보를 공개한다"},
+                {"text": "수업 시간을 자동으로 단축한다"},
+                {"text": "교재를 대체한다"}
+              ]
+            },
+            {
+              "type": "truefalse",
+              "text": "형성평가 피드백 자동화는 교사의 피드백을 완전히 대체한다.",
+              "answer": false,
+              "outcomes": ["clo1"]
+            },
+            {
+              "type": "essay",
+              "text": "AI 학습플랫폼의 구성 요소를 세 가지 쓰고, 각각의 교육적 역할을 한 문장씩 설명하시오.",
+              "mark": 6,
+              "grader_info": "구성 요소(학습 데이터·모델·사용자 인터페이스 등)와 역할이 맞으면 점수를 부여한다.",
+              "outcomes": ["clo1"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w09",
+      "title": "AI 윤리와 개인정보 보호",
+      "summary": "AI 활용의 윤리·개인정보 쟁점을 다룹니다.",
+      "opens_day": 57,
+      "items": [
+        {
+          "id": "w09-lecture",
+          "type": "page",
+          "title": "강의 — AI 윤리와 개인정보 보호",
+          "outcomes": ["clo4"],
+          "estimated_minutes": 45,
+          "content": "AI 학습플랫폼 도입 시 윤리·개인정보 쟁점을 살펴봅니다.\n\n- 학생 데이터 수집·이용의 법적 근거와 동의\n- 알고리즘 편향과 공정성\n- 데이터 최소 수집·보관 기간·파기\n- 교사와 학부모의 투명성",
+          "content_format": "markdown",
+          "completion": {"mode": "view"}
+        },
+        {
+          "id": "w09-ethics-essay",
+          "type": "assignment",
+          "title": "AI 윤리·개인정보 쟁점 분석 보고서",
+          "outcomes": ["clo4"],
+          "estimated_minutes": 120,
+          "due_day": 63,
+          "grading": {"max": 100, "category": "assignment"},
+          "submission": {"types": ["text", "file"], "max_files": 2},
+          "completion": {"mode": "submit"},
+          "rubric": {
+            "name": "윤리·개인정보 분석 루브릭",
+            "criteria": [
+              {
+                "description": "쟁점 식별의 정확성",
+                "levels": [
+                  {"definition": "쟁점을 찾지 못한다", "score": 0},
+                  {"definition": "쟁점을 일부만 찾는다", "score": 20},
+                  {"definition": "핵심 쟁점을 정확히 짚는다", "score": 40}
+                ]
+              },
+              {
+                "description": "대안의 실현 가능성",
+                "levels": [
+                  {"definition": "대안이 없다", "score": 0},
+                  {"definition": "대안이 추상적이다", "score": 15},
+                  {"definition": "구체적이고 실행 가능하다", "score": 30}
+                ]
+              },
+              {
+                "description": "근거와 논리",
+                "levels": [
+                  {"definition": "근거가 없다", "score": 0},
+                  {"definition": "근거가 부족하다", "score": 15},
+                  {"definition": "근거가 충분하고 논리가 탄탄하다", "score": 30}
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "title": "컨설팅 제안서 초안 작성",
+      "summary": "팀별로 컨설팅 제안서 초안을 작성합니다.",
+      "opens_day": 64,
+      "items": [
+        {
+          "id": "w10-draft",
+          "type": "assignment",
+          "title": "컨설팅 제안서 초안",
+          "outcomes": ["clo3"],
+          "estimated_minutes": 180,
+          "due_day": 70,
+          "grading": {"max": 100, "category": "team-project"},
+          "submission": {"types": ["file"], "max_files": 1},
+          "completion": {"mode": "submit"},
+          "extensions": {"univ": {"team_submission": true}}
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "title": "제안서 설계 심화",
+      "summary": "설득력 있는 제안서 구조와 발표 전략을 다룹니다.",
+      "opens_day": 71,
+      "items": [
+        {
+          "id": "w11-lecture",
+          "type": "page",
+          "title": "강의 — 제안서 구조와 발표 전략",
+          "outcomes": ["clo3"],
+          "estimated_minutes": 45,
+          "content": "컨설팅 제안서의 구조를 정리합니다.\n\n- 현황·문제 정의 → 요구사항 → 해결안 → 도입 로드맵 → 기대효과·비용\n- 발표 전략: 청중 맞춤, 근거 제시, 질의응답 대비",
+          "content_format": "markdown",
+          "completion": {"mode": "view"}
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "title": "제안서 다듬기와 동료 검토",
+      "summary": "제안서를 다듬고 팀 간 동료 검토를 진행합니다.",
+      "opens_day": 78,
+      "items": [
+        {
+          "id": "w12-final-proposal",
+          "type": "assignment",
+          "title": "최종 컨설팅 제안서",
+          "outcomes": ["clo2", "clo3"],
+          "estimated_minutes": 240,
+          "due_day": 84,
+          "grading": {"max": 100, "category": "team-project"},
+          "submission": {"types": ["file"], "max_files": 1},
+          "completion": {"mode": "submit"},
+          "extensions": {"univ": {"team_submission": true}},
+          "rubric": {
+            "name": "컨설팅 제안서 루브릭",
+            "criteria": [
+              {
+                "description": "요구사항과 해결안의 정합성",
+                "levels": [
+                  {"definition": "요구와 해결안이 어긋난다", "score": 0},
+                  {"definition": "부분적으로 정합하다", "score": 15},
+                  {"definition": "요구를 정확히 반영했다", "score": 30}
+                ]
+              },
+              {
+                "description": "도입 로드맵의 구체성",
+                "levels": [
+                  {"definition": "로드맵이 없다", "score": 0},
+                  {"definition": "단계가 불명확하다", "score": 15},
+                  {"definition": "단계·일정·주체가 명확하다", "score": 30}
+                ]
+              },
+              {
+                "description": "발표의 설득력",
+                "levels": [
+                  {"definition": "설득력이 낮다", "score": 0},
+                  {"definition": "보통이다", "score": 10},
+                  {"definition": "근거와 스토리가 설득적이다", "score": 20}
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "w13",
+      "title": "중간 발표(드라이런)",
+      "summary": "제안서를 중간 발표하고 피드백을 받습니다.",
+      "opens_day": 85,
+      "items": [
+        {
+          "id": "w13-presentation",
+          "type": "assignment",
+          "title": "컨설팅 제안서 중간 발표",
+          "outcomes": ["clo3"],
+          "estimated_minutes": 90,
+          "due_day": 91,
+          "grading": {"max": 50, "category": "team-project"},
+          "submission": {"types": ["text"]},
+          "completion": {"mode": "submit"},
+          "extensions": {"univ": {"team_submission": true}}
+        }
+      ]
+    },
+    {
+      "id": "w14",
+      "title": "최종 제안서와 발표 준비",
+      "summary": "최종 발표를 준비하고 팀 기여도 동료평가를 진행합니다.",
+      "opens_day": 92,
+      "items": [
+        {
+          "id": "w14-peer",
+          "type": "peer_review",
+          "title": "팀 기여도 동료평가",
+          "outcomes": ["clo3"],
+          "estimated_minutes": 30,
+          "due_day": 96,
+          "grading": {"max": 10, "category": "team-project"},
+          "submission": {"types": ["text"]},
+          "peer_review": {"assessment_max": 5, "assessment_due_day": 98},
+          "completion": {"mode": "submit"},
+          "rubric": {
+            "name": "팀 기여도 평가 기준",
+            "criteria": [
+              {
+                "description": "팀 활동 참여와 기여도",
+                "levels": [
+                  {"definition": "거의 참여하지 않았다", "score": 0},
+                  {"definition": "일부 기여했다", "score": 3},
+                  {"definition": "적극적으로 기여했다", "score": 5}
+                ]
+              },
+              {
+                "description": "의견의 건설성",
+                "levels": [
+                  {"definition": "건설적이지 않다", "score": 0},
+                  {"definition": "대체로 건설적이다", "score": 3},
+                  {"definition": "팀 성과를 높이는 의견을 냈다", "score": 5}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "w14-reflection",
+          "type": "survey",
+          "title": "과정 성찰 설문",
+          "estimated_minutes": 10,
+          "survey": {"anonymous": true},
+          "completion": {"mode": "submit"}
+        }
+      ]
+    },
+    {
+      "id": "w15",
+      "title": "기말고사 및 최종 발표",
+      "summary": "기말고사를 치르고 최종 발표를 진행합니다.",
+      "opens_day": 99,
+      "items": [
+        {
+          "id": "w15-final",
+          "type": "quiz",
+          "title": "기말고사",
+          "outcomes": ["clo1", "clo4"],
+          "estimated_minutes": 90,
+          "due_day": 105,
+          "grading": {"max": 100, "category": "final"},
+          "quiz": {"time_limit_minutes": 60, "attempts": 1, "grade_method": "highest"},
+          "completion": {"mode": "pass", "pass_grade": 60},
+          "questions": [
+            {
+              "type": "multichoice",
+              "text": "AI 학습플랫폼 도입 시 학교가 가장 먼저 검토해야 할 윤리·개인정보 쟁점은?",
+              "outcomes": ["clo4"],
+              "choices": [
+                {"text": "학생 데이터 수집·이용의 법적 근거와 동의", "correct": true, "feedback": "맞습니다."},
+                {"text": "플랫폼 로고 디자인"},
+                {"text": "서버실 온도"},
+                {"text": "교실 벽 색상"}
+              ]
+            },
+            {
+              "type": "multichoice",
+              "text": "개인정보 보호 원칙으로 적절하지 않은 것은?",
+              "outcomes": ["clo4"],
+              "choices": [
+                {"text": "필요한 만큼 최소로 수집하지 않고 전수 수집한다", "correct": true, "feedback": "맞습니다."},
+                {"text": "수집 목적을 명확히 고지한다"},
+                {"text": "접근 권한을 제한한다"},
+                {"text": "보관 기간을 정하고 파기한다"}
+              ]
+            },
+            {
+              "type": "multichoice",
+              "text": "AI 학습플랫폼의 구성 요소로 적절한 묶음은?",
+              "outcomes": ["clo1"],
+              "choices": [
+                {"text": "학습 데이터, 모델, 사용자 인터페이스", "correct": true, "feedback": "맞습니다."},
+                {"text": "교무실 가구, 운동장, 급식실"},
+                {"text": "지구본, 현미경, 분필"},
+                {"text": "도서관 좌석표, 시간표, 학급 문고"}
+              ]
+            },
+            {
+              "type": "truefalse",
+              "text": "학생 데이터는 익명화하면 동의 없이 무제한 활용해도 된다.",
+              "answer": false,
+              "outcomes": ["clo4"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extensions": {
+    "univ": {
+      "schema_version": "designer.detail.v1",
+      "institution": {
+        "university": "가상교육대학교",
+        "college": "교육대학",
+        "department": "교육학과",
+        "institution_type": "4yr"
+      },
+      "course": {
+        "code": "EDU4021",
+        "category": "major_elective",
+        "target_grade": [3, 4],
+        "credits": 3,
+        "hours_per_week": 3,
+        "enrollment": 32,
+        "delivery": "blended",
+        "delivery_detail": "짝수주 비대면 팀 작업",
+        "language": "ko"
+      },
+      "term": {
+        "year": 2027,
+        "semester": 1,
+        "weeks": 15,
+        "midterm_week": 8,
+        "final_week": 15
+      },
+      "plo": [
+        {"id": "PLO1", "text": "교육 기술의 원리를 이해한다."},
+        {"id": "PLO2", "text": "현장 문제를 분석하고 해결안을 설계한다."},
+        {"id": "PLO3", "text": "교육 윤리와 협업 역량을 갖춘다."}
+      ],
+      "outcome_map": {
+        "clo1": ["PLO1"],
+        "clo2": ["PLO2"],
+        "clo3": ["PLO2", "PLO3"],
+        "clo4": ["PLO3"]
+      },
+      "core_competencies": ["문제해결", "협업", "윤리의식"],
+      "ncs_units": [],
+      "grading_mode": "relative",
+      "assessment_map": {
+        "attendance": {"weight": 10, "category_id": "attendance", "item_ids": []},
+        "midterm": {"weight": 20, "category_id": "midterm", "item_ids": ["w08-midterm"]},
+        "team_project": {"weight": 40, "category_id": "team-project", "item_ids": ["w02-team-charter", "w04-observation", "w06-requirements", "w10-draft", "w12-final-proposal", "w13-presentation", "w14-peer"]},
+        "assignment": {"weight": 15, "category_id": "assignment", "item_ids": ["w09-ethics-essay"]},
+        "final": {"weight": 15, "category_id": "final", "item_ids": ["w15-final"]}
+      },
+      "team": {
+        "enabled": true,
+        "team_size": 4,
+        "formation": "instructor",
+        "peer_evaluation": true
+      },
+      "week_meta": [
+        {"week": 1, "unit_id": "w01", "kind": "orientation", "mode": "face_to_face"},
+        {"week": 2, "unit_id": "w02", "kind": "team", "mode": "online"},
+        {"week": 3, "unit_id": "w03", "kind": "lecture", "mode": "face_to_face"},
+        {"week": 4, "unit_id": "w04", "kind": "team", "mode": "online"},
+        {"week": 5, "unit_id": "w05", "kind": "lecture", "mode": "face_to_face"},
+        {"week": 6, "unit_id": "w06", "kind": "team", "mode": "online"},
+        {"week": 7, "unit_id": "w07", "kind": "review", "mode": "face_to_face"},
+        {"week": 8, "unit_id": "w08", "kind": "midterm", "mode": "face_to_face"},
+        {"week": 9, "unit_id": "w09", "kind": "lecture", "mode": "face_to_face"},
+        {"week": 10, "unit_id": "w10", "kind": "team", "mode": "online"},
+        {"week": 11, "unit_id": "w11", "kind": "lecture", "mode": "face_to_face"},
+        {"week": 12, "unit_id": "w12", "kind": "team", "mode": "online"},
+        {"week": 13, "unit_id": "w13", "kind": "presentation", "mode": "face_to_face"},
+        {"week": 14, "unit_id": "w14", "kind": "team", "mode": "online"},
+        {"week": 15, "unit_id": "w15", "kind": "final", "mode": "face_to_face"}
+      ],
+      "context": {
+        "partner": "가상 초등학교 정보부(가상)",
+        "problem_statement": "교사들이 AI 학습 도구를 고르는 기준이 없다.",
+        "real_audience": "가상 학교 교사 5명 앞 발표",
+        "deliverable_hint": "도입 컨설팅 제안서와 10분 발표"
+      },
+      "source_input_sha256": "48859fdf6e01048d9bdd3f820a1e5f7d5d967214c36683b4c9d6075e2d72db13"
+    }
+  }
+}

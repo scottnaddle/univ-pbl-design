@@ -1,0 +1,5 @@
+jsonschema
+referencing
+pytest
+pyyaml
+coursespec @ git+https://github.com/scottnaddle/coursespec@54e57c08b5ad4900c4911871df6ec31e34b41b44
