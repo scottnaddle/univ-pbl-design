@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/scottnaddle/univ-pbl-design/schemas/designer.skeleton.v1.schema.json",
+  "title": "designer.skeleton.v1",
+  "description": "강의설계 뼈대(2단계). 핵심 탐구질문과 주차별 목차.",
+  "type": "object",
+  "required": ["driving_question", "weeks"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "designer.skeleton.v1",
+      "description": "스키마 버전 표시(있으면 이 값이어야 함)"
+    },
+    "title": {"type": "string", "description": "뼈대 제목(선택)"},
+    "driving_question": {"type": "string", "description": "핵심 탐구질문"},
+    "sub_questions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "maxItems": 5,
+      "description": "하위 탐구질문(최대 5개)"
+    },
+    "problem_situation": {"type": "string", "description": "문제 상황"},
+    "final_product": {"type": "string", "description": "최종 산출물"},
+    "real_audience": {"type": "string", "description": "실제 청중"},
+    "weeks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["week", "title", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "week": {"type": "integer", "minimum": 1, "description": "주차 번호"},
+          "title": {"type": "string", "description": "주차 제목"},
+          "kind": {
+            "enum": ["lecture", "lab", "team", "presentation", "midterm", "final", "review", "orientation", "holiday"],
+            "description": "주차 유형"
+          },
+          "mode": {
+            "enum": ["face_to_face", "online", "blended"],
+            "description": "주차별 수업 방식. 없으면 course.delivery로 간주"
+          },
+          "clo_ids": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^CLO[0-9]+$"},
+            "description": "이 주차와 연결된 CLO id"
+          },
+          "note": {"type": "string", "description": "주차 메모(선택)"}
+        }
+      }
+    }
+  }
+}

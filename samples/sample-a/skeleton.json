@@ -1,0 +1,31 @@
+{
+  "schema_version": "designer.skeleton.v1",
+  "title": "AI 학습플랫폼 컨설팅",
+  "driving_question": "학교 현장에 AI 학습플랫폼을 도입할 때, 무엇을 근거로 선택하고 어떻게 성공적으로 정착시킬 수 있을까?",
+  "sub_questions": [
+    "AI 학습플랫폼의 구성 요소와 교육적 활용 원리는 무엇인가?",
+    "학교 현장의 요구를 어떻게 분석해 도입 요구사항으로 바꾸는가?",
+    "도입 컨설팅 제안서는 어떤 구조로 설계하고 발표하는가?",
+    "AI 활용의 윤리·개인정보 쟁점은 무엇이고 어떤 대안을 제시할 수 있는가?"
+  ],
+  "problem_situation": "교사들이 AI 학습 도구를 고르는 기준이 없다.",
+  "final_product": "도입 컨설팅 제안서와 10분 발표",
+  "real_audience": "가상 학교 교사 5명 앞 발표",
+  "weeks": [
+    {"week": 1, "title": "오리엔테이션 — 과목 소개와 평가 안내", "kind": "orientation", "mode": "face_to_face", "clo_ids": ["CLO1"]},
+    {"week": 2, "title": "팀 구성과 프로젝트 주제 탐색", "kind": "team", "mode": "online", "clo_ids": ["CLO2"]},
+    {"week": 3, "title": "AI 학습플랫폼의 구성 요소", "kind": "lecture", "mode": "face_to_face", "clo_ids": ["CLO1"]},
+    {"week": 4, "title": "학교 현장 요구 분석(1)", "kind": "team", "mode": "online", "clo_ids": ["CLO2"]},
+    {"week": 5, "title": "플랫폼 도입 요구사항 도출", "kind": "lecture", "mode": "face_to_face", "clo_ids": ["CLO2"]},
+    {"week": 6, "title": "요구사항 분석 중간 보고", "kind": "team", "mode": "online", "clo_ids": ["CLO2"]},
+    {"week": 7, "title": "중간고사 대비 복습", "kind": "review", "mode": "face_to_face", "clo_ids": ["CLO1"]},
+    {"week": 8, "title": "중간고사", "kind": "midterm", "mode": "face_to_face", "clo_ids": ["CLO1"]},
+    {"week": 9, "title": "AI 윤리와 개인정보 보호", "kind": "lecture", "mode": "face_to_face", "clo_ids": ["CLO4"]},
+    {"week": 10, "title": "컨설팅 제안서 초안 작성", "kind": "team", "mode": "online", "clo_ids": ["CLO3"]},
+    {"week": 11, "title": "제안서 설계 심화", "kind": "lecture", "mode": "face_to_face", "clo_ids": ["CLO3"]},
+    {"week": 12, "title": "제안서 다듬기와 동료 검토", "kind": "team", "mode": "online", "clo_ids": ["CLO3"]},
+    {"week": 13, "title": "중간 발표(드라이런)", "kind": "presentation", "mode": "face_to_face", "clo_ids": ["CLO3"]},
+    {"week": 14, "title": "최종 제안서와 발표 준비", "kind": "team", "mode": "online", "clo_ids": ["CLO3", "CLO4"]},
+    {"week": 15, "title": "기말고사 및 최종 발표", "kind": "final", "mode": "face_to_face", "clo_ids": ["CLO1", "CLO4"]}
+  ]
+}

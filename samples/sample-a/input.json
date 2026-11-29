@@ -1,0 +1,63 @@
+{
+  "schema_version": "designer.input.v1",
+  "institution": {
+    "university": "가상교육대학교",
+    "college": "교육대학",
+    "department": "교육학과",
+    "institution_type": "4yr"
+  },
+  "course": {
+    "name": "AI 학습플랫폼 컨설팅",
+    "code": "EDU4021",
+    "category": "major_elective",
+    "target_grade": [3, 4],
+    "credits": 3,
+    "hours_per_week": 3,
+    "enrollment": 32,
+    "delivery": "blended",
+    "delivery_detail": "짝수주 비대면 팀 작업"
+  },
+  "term": {
+    "year": 2027,
+    "semester": 1,
+    "weeks": 15,
+    "midterm_week": 8,
+    "final_week": 15
+  },
+  "outcomes": {
+    "clo": [
+      {"id": "CLO1", "text": "AI 학습플랫폼의 구성 요소와 교육적 활용 원리를 설명한다.", "bloom": "understand", "plo_ids": ["PLO1"]},
+      {"id": "CLO2", "text": "학교 현장의 요구를 분석해 플랫폼 도입 요구사항을 도출한다.", "bloom": "analyze", "plo_ids": ["PLO2"]},
+      {"id": "CLO3", "text": "팀별로 AI 플랫폼 도입 컨설팅 제안서를 설계하고 발표한다.", "bloom": "create", "plo_ids": ["PLO2", "PLO3"]},
+      {"id": "CLO4", "text": "AI 활용의 윤리·개인정보 쟁점을 평가하고 대안을 제시한다.", "bloom": "evaluate", "plo_ids": ["PLO3"]}
+    ],
+    "plo": [
+      {"id": "PLO1", "text": "교육 기술의 원리를 이해한다."},
+      {"id": "PLO2", "text": "현장 문제를 분석하고 해결안을 설계한다."},
+      {"id": "PLO3", "text": "교육 윤리와 협업 역량을 갖춘다."}
+    ],
+    "core_competencies": ["문제해결", "협업", "윤리의식"]
+  },
+  "context": {
+    "partner": "가상 초등학교 정보부(가상)",
+    "problem_statement": "교사들이 AI 학습 도구를 고르는 기준이 없다.",
+    "real_audience": "가상 학교 교사 5명 앞 발표",
+    "deliverable_hint": "도입 컨설팅 제안서와 10분 발표"
+  },
+  "assessment": {
+    "grading_mode": "relative",
+    "components": [
+      {"type": "attendance", "weight": 10},
+      {"type": "midterm", "weight": 20, "clo_ids": ["CLO1"]},
+      {"type": "team_project", "weight": 40, "clo_ids": ["CLO2", "CLO3"]},
+      {"type": "assignment", "weight": 15, "clo_ids": ["CLO4"]},
+      {"type": "final", "weight": 15, "clo_ids": ["CLO1", "CLO4"]}
+    ]
+  },
+  "team": {
+    "enabled": true,
+    "team_size": 4,
+    "formation": "instructor",
+    "peer_evaluation": true
+  }
+}

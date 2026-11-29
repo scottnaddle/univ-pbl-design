@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/scottnaddle/univ-pbl-design/schemas/designer.input.v1.schema.json",
+  "title": "designer.input.v1",
+  "description": "대학 강의설계 입력(1단계). 교수자가 입력하는 기초 데이터. 화면 문구는 한국어, 키는 영어.",
+  "type": "object",
+  "required": ["institution", "course", "term", "outcomes", "assessment"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "designer.input.v1",
+      "description": "스키마 버전 표시(있으면 이 값이어야 함)"
+    },
+    "institution": {
+      "type": "object",
+      "required": ["university", "department"],
+      "additionalProperties": false,
+      "properties": {
+        "university": {"type": "string", "description": "대학명"},
+        "college": {"type": "string", "description": "단과대학"},
+        "department": {"type": "string", "description": "학과"},
+        "institution_type": {
+          "enum": ["4yr", "college2_3yr", "graduate"],
+          "description": "기관 유형: 4년제 / 전문대(2·3년제) / 대학원"
+        }
+      }
+    },
+    "course": {
+      "type": "object",
+      "required": ["name", "category", "credits"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "description": "교과목명"},
+        "code": {"type": "string", "description": "학수번호"},
+        "category": {
+          "enum": ["major_required", "major_elective", "general", "convergence"],
+          "description": "이수구분: 전공필수/전공선택/교양/융합"
+        },
+        "target_grade": {
+          "type": "array",
+          "items": {"enum": [1, 2, 3, 4, "grad"]},
+          "description": "대상 학년. 'grad'는 대학원"
+        },
+        "credits": {"type": "number", "exclusiveMinimum": 0, "description": "학점"},
+        "hours_per_week": {"type": "number", "exclusiveMinimum": 0, "description": "주당 시수"},
+        "enrollment": {"type": "integer", "minimum": 1, "description": "수강 인원"},
+        "prerequisites": {"type": "array", "items": {"type": "string"}, "description": "선수과목"},
+        "delivery": {
+          "enum": ["face_to_face", "online", "blended", "flipped"],
+          "description": "수업 방식"
+        },
+        "delivery_detail": {"type": "string", "description": "수업 방식 상세. 예: 홀수주 대면, 짝수주 비대면"},
+        "language": {"enum": ["ko", "en", "bilingual"], "default": "ko", "description": "수업 언어"}
+      }
+    },
+    "term": {
+      "type": "object",
+      "required": ["weeks"],
+      "additionalProperties": false,
+      "properties": {
+        "year": {"type": "integer", "description": "개설 연도"},
+        "semester": {"enum": [1, 2, "summer", "winter"], "description": "학기"},
+        "weeks": {"enum": [15, 16], "description": "주차 수"},
+        "midterm_week": {"type": "integer", "minimum": 1, "description": "중간고사 주차"},
+        "final_week": {"type": "integer", "minimum": 1, "description": "기말고사 주차"},
+        "start_date": {"type": "string", "format": "date", "description": "개강일"}
+      }
+    },
+    "outcomes": {
+      "type": "object",
+      "required": ["clo"],
+      "additionalProperties": false,
+      "properties": {
+        "clo": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "CLO(수업 학습성과). 1~8개",
+          "items": {
+            "type": "object",
+            "required": ["id", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "pattern": "^CLO[0-9]+$", "description": "CLO 식별자"},
+              "text": {"type": "string", "description": "성과 진술"},
+              "bloom": {
+                "enum": ["remember", "understand", "apply", "analyze", "evaluate", "create"],
+                "description": "블룸 개정 분류 수준"
+              },
+              "plo_ids": {"type": "array", "items": {"type": "string"}, "description": "연결된 학과 PLO id 목록"}
+            }
+          }
+        },
+        "plo": {
+          "type": "array",
+          "description": "학과 PLO. 교수자 입력 또는 학과 관리자 설정 목록",
+          "items": {
+            "type": "object",
+            "required": ["id", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "pattern": "^PLO[0-9]+$"},
+              "text": {"type": "string"}
+            }
+          }
+        },
+        "ncs_units": {
+          "type": "array",
+          "description": "선택. 전문대 NCS 능력단위. code는 실제 NCS 능력단위 코드여야 하며 지어내지 않는다(verified:false면 검사기가 경고).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {"type": "string", "description": "NCS 능력단위 코드(실존 코드만)"},
+              "name": {"type": "string", "description": "능력단위명"},
+              "level": {"type": "integer", "description": "NCS 수준"},
+              "verified": {"type": "boolean", "default": false, "description": "코드가 공공데이터포털 CSV로 검증됐는지"}
+            }
+          }
+        },
+        "core_competencies": {"type": "array", "items": {"type": "string"}, "description": "대학 핵심역량(인재상)"}
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "산학·지역 연계 맥락(선택)",
+      "properties": {
+        "partner": {"type": "string", "description": "협약 기업·기관"},
+        "problem_statement": {"type": "string", "description": "현장 문제"},
+        "real_audience": {"type": "string", "description": "실제 청중"},
+        "deliverable_hint": {"type": "string", "description": "최종 산출물 안내"}
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "required": ["components", "grading_mode"],
+      "additionalProperties": false,
+      "properties": {
+        "grading_mode": {
+          "enum": ["relative", "absolute", "pass_fail"],
+          "description": "상대/절대/P/F 평가"
+        },
+        "relative_distribution": {
+          "type": "object",
+          "description": "상대평가 비율 배분(안내용). 예: {\"A\": 30, \"B\": 40}. Moodle이 적용하지 않는다."
+        },
+        "components": {
+          "type": "array",
+          "description": "평가 요소와 비중. 비중 합은 100(검사기 교차 규칙).",
+          "items": {
+            "type": "object",
+            "required": ["type", "weight"],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": ["attendance", "midterm", "final", "assignment", "team_project", "participation", "quiz", "other"],
+                "description": "평가 요소 유형"
+              },
+              "weight": {"type": "number", "minimum": 0, "maximum": 100, "description": "비중(%)"},
+              "clo_ids": {"type": "array", "items": {"type": "string"}, "description": "이 평가 요소와 연결된 CLO id"}
+            }
+          }
+        }
+      }
+    },
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean", "description": "팀 프로젝트 사용 여부"},
+        "team_size": {"type": "integer", "description": "팀당 인원"},
+        "formation": {"enum": ["instructor", "random", "self"], "description": "편성 방식"},
+        "peer_evaluation": {"type": "boolean", "description": "동료평가 사용 여부"}
+      }
+    },
+    "syllabus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file_ref": {"type": "string", "description": "허브에 올린 파일 id. 원문은 코스 설계 종료 후 삭제"},
+        "extracted": {"type": "boolean", "description": "강의계획서 필드 추출 여부"}
+      }
+    },
+    "instructor_notes": {"type": "string", "description": "교수자 메모(자유 문자열)"}
+  }
+}
