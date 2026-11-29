@@ -11,6 +11,7 @@
 | `designer.input.v1` | 교수자 입력(1단계). 사양 §2.2(A)를 정식 스키마로 옮김 | `institution, course, term, outcomes, assessment, context, team, syllabus, instructor_notes` |
 | `designer.skeleton.v1` | 뼈대(2단계). 핵심 탐구질문 + 주차 목차 | `driving_question, weeks` + `title, sub_questions, problem_situation, final_product, real_audience` |
 | `designer.detail.v1` | 상세(3단계) = CourseSpec 0.2 본문 + `extensions.univ` | `allOf: [CourseSpec 스키마 $ref, univ 제약]` |
+| (도구) `tools/validate_design_loop.py` | 주 단위 재생성·검증 루프(스키마 아님, 픽스처 기본) | §3 「주 단위 재생성·검증 루프」 |
 
 - 세 스키마 모두 모든 객체에 `additionalProperties: false`(오타 방지). 단 `instructor_notes`는 string.
 - `schema_version`(선택, 있으면 const): 각각 `designer.input.v1` / `designer.skeleton.v1` / `designer.detail.v1`.
@@ -86,6 +87,7 @@
 | D-SK-004 | 모든 CLO가 최소 한 주차에 연결 | 오류 |
 | D-SK-005 | `clo_ids ⊂ 입력 CLO` | 오류 |
 | D-SK-006 | `sub_questions ≤ 5` | 오류 |
+| D-SK-007 | CLO가 본격 주차보다 앞선 복습·평가 주차에만 먼저 나오지 않음(아래 「CLO 등장 순서 규칙」) | 오류 |
 
 `mode` 없는 주차는 `course.delivery`로 간주(정규화).
 
@@ -107,6 +109,38 @@
 | D-DT-010 | 뼈대가 있으면 뼈대 주차 title·kind와 단원 대응 | 오류 |
 | D-DT-011 | `source_input_sha256`(있으면)이 입력 해시와 일치 | 오류 |
 | D-DT-012 | `assessment_map.item_ids`가 실제 활동 id를 참조 | 오류 |
+| D-DT-013 | CLO가 본격 주차보다 앞선 복습·평가 주차에만 먼저 나오지 않음(아래 「CLO 등장 순서 규칙」) | 오류 |
+| D-DT-014 | 주차 단원에 활동이 없음(빈 주). 검사기와 주 단위 루프가 함께 쓴다 | 오류 |
+
+### CLO 등장 순서 규칙 (D-SK-007 / D-DT-013)
+
+한 CLO의 **첫 등장 주차**가 그 CLO를 본격적으로 다루는 주차보다 앞선 복습·평가 주차이면 오류다.
+
+- 본격 주차(`kind`): `lecture`, `lab`, `team`, `presentation`.
+- 복습·평가 주차(`kind`): `review`, `midterm`, `final`.
+- `orientation`·`holiday`는 순서 판단에서 제외한다(어느 쪽으로도 세지 않음).
+- 같은 주차에 본격 활동과 복습 활동이 섞여 있으면 그 주차의 `kind` 하나로 판단한다.
+- 본격 주차가 아예 없는 CLO는 이 규칙의 대상이 아니다(연결 여부는 D-SK-004·D-DT-009의 몫).
+- 뼈대는 `weeks[].clo_ids`로, 상세는 단원 활동(`items[].outcomes`, 문항 `questions[].outcomes`)의 합집합으로
+  판단한다. 상세의 주차 `kind`는 `extensions.univ.week_meta[].kind`를 쓰고, 없으면 뼈대 `weeks[].kind`를 쓴다.
+- 배경(핸드오프 지적): 7주 복습에 CLO4가 있는데 CLO4를 본격적으로 다루는 9주 윤리 강의보다 앞서는 유형.
+  샘플 A는 7주 복습이 CLO1(1·3주에서 이미 다룸)만 쓰므로 9주 CLO4 첫 등장이 문제되지 않는다(오류 0 유지).
+
+### 주 단위 재생성·검증 루프 (`tools/validate_design_loop.py`)
+
+상세를 15주 한꺼번에 검사하지 않고 **주 단위로 검사 → 실패한 주만 교체 → 다시 검사**한다.
+LLM 실호출은 인터페이스(`WeekRegenerator`)만 두고 기본 경로는 로컬 픽스처다(D6 확정 전 실호출 없음).
+
+- 입력: `--input` / `--skeleton`(선택) / `--detail` / `--fixtures`(주차별 교체 조각, 선택) / `--max-rounds`(기본 3)
+- 출력: 오류 코드, 재시도 대상 주차, 라운드별 교체 주차. `--json`이면 위 항목을 구조화해 낸다.
+- 주 단위 규칙: 문서 전체에서만 판단하는 규칙은 주 단위에서 빼고 라운드마다 전체 문서로 한 번 본다.
+  - 주 단위에서 빼는 교차 규칙: D-DT-001, 003, 008, 009, 011, 012, 013
+  - 주 단위에서 빼는 lint: E001, E003, E004, E006, E014~E017, W101, W102, W104, W108, W111~W113, W115
+- 빈 주: 1..`term.weeks` 중 단원이 없거나 id가 `wNN`과 어긋나면 D-DT-014(오류)로 잡아 그 주를 재시도 대상에 넣는다.
+- 조각 하나는 `{week, unit, week_meta}`다. 교체는 그 주의 단원·week_meta만 바꾸고 다른 주는 건드리지 않는다.
+- 로그에는 오류 코드·주차·건수만 남긴다. 응답 본문·활동 본문·비밀·프롬프트는 로그·예외 메시지에 넣지 않는다.
+- 픽스처 증명: `tests/test_week_loop.py` — 15주 중 14주만 있는 상세를 빈 주 채우기로 오류 0,
+  퀴즈 완료 조건 오류를 그 주 교체로 오류 0으로 만든다.
 
 ## 4. ID 규칙
 
@@ -129,7 +163,7 @@
 
 | 평가 요소(input) | CourseSpec category | 아이템 | 비고 |
 |---|---|---|---|
-| attendance | `attendance` | 없음(활동 생성 안 함) | Moodle 0.7.4에 출석 대응 함수가 없어 category만 둔다(아래 출석 처리) |
+| attendance | `attendance` | 없음(활동 생성 안 함) | 1주차 점검(0.7.4)에 출석 대응 함수가 없어 category만 둔다. 0.8.1에서 재확인 대상(아래 출석 처리) |
 | midterm | `midterm` | `w08-midterm`(quiz) | 중간고사 주차 |
 | final | `final` | `w15-final`(quiz) | 기말고사 주차 |
 | team_project | `team-project` | 팀 과제(assignment) 여러 개 + peer_review | 팀 제출은 `item.extensions.univ.team_submission: true` |
@@ -141,7 +175,7 @@
 
 ### 출석 처리
 
-- 출석(10%)은 Moodle 코어에 출석 활동이 없다(사양 §4). 0.7.4에도 대응 함수가 없다.
+- 출석(10%)은 Moodle 코어에 출석 활동이 없다(사양 §4). 0.7.4 점검 시점에도 대응 함수가 없었고, 0.8.1에서 재확인한다.
 - 그래서 출석은 성적 카테고리(`attendance`, weight 10)만 만들고 **활동은 만들지 않는다.**
 - 이 근거는 샘플 `detail.coursespec.json`의 `assessment_map.attendance.item_ids: []`와
   `grading.categories`의 `attendance`로 남긴다.

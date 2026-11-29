@@ -1,0 +1,101 @@
+{
+  "weeks": {
+    "3": {
+      "week": 3,
+      "unit": {
+        "id": "w03",
+        "title": "AI 학습플랫폼의 구성 요소",
+        "summary": "AI 학습플랫폼의 구성 요소와 교육적 활용 원리를 학습합니다.",
+        "opens_day": 15,
+        "items": [
+          {
+            "id": "w03-lecture",
+            "type": "page",
+            "title": "강의 — AI 학습플랫폼의 구성 요소",
+            "outcomes": [
+              "clo1"
+            ],
+            "estimated_minutes": 45,
+            "content": "AI 학습플랫폼은 크게 **학습 데이터**, **모델**, **사용자 인터페이스**로 구성됩니다.\n\n- 학습 데이터: 학습 활동·응답·수행 이력\n- 모델: 개인화 추천, 진단, 채점\n- 인터페이스: 교사 대시보드, 학생 화면\n\n교육적 활용 원리는 개별화 학습, 형성평가 피드백, 데이터 기반 진단입니다.",
+            "content_format": "markdown",
+            "completion": {
+              "mode": "view"
+            }
+          },
+          {
+            "id": "w03-quiz",
+            "type": "quiz",
+            "title": "3주차 확인 퀴즈",
+            "outcomes": [
+              "clo1"
+            ],
+            "estimated_minutes": 20,
+            "due_day": 21,
+            "quiz": {
+              "time_limit_minutes": 15,
+              "attempts": 2,
+              "grade_method": "highest"
+            },
+            "completion": {
+              "mode": "view"
+            },
+            "questions": [
+              {
+                "type": "multichoice",
+                "text": "AI 학습플랫폼의 구성 요소로 가장 적절한 묶음은?",
+                "outcomes": [
+                  "clo1"
+                ],
+                "choices": [
+                  {
+                    "text": "학습 데이터, 모델, 사용자 인터페이스",
+                    "correct": true,
+                    "feedback": "맞습니다."
+                  },
+                  {
+                    "text": "교실 청소 도구, 급식 메뉴, 등하교 노선"
+                  },
+                  {
+                    "text": "지구본, 현미경, 분필"
+                  },
+                  {
+                    "text": "도서관 좌석표, 시간표, 학급 문고"
+                  }
+                ]
+              },
+              {
+                "type": "multichoice",
+                "text": "교육적 활용 원리와 가장 거리가 먼 것은?",
+                "outcomes": [
+                  "clo1"
+                ],
+                "choices": [
+                  {
+                    "text": "개별화 학습"
+                  },
+                  {
+                    "text": "형성평가 피드백"
+                  },
+                  {
+                    "text": "교사 일방적 강의 강화",
+                    "correct": true,
+                    "feedback": "맞습니다."
+                  },
+                  {
+                    "text": "데이터 기반 진단"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "week_meta": {
+        "week": 3,
+        "unit_id": "w03",
+        "kind": "lecture",
+        "mode": "face_to_face"
+      }
+    }
+  }
+}

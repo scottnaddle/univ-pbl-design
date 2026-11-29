@@ -1,0 +1,124 @@
+{
+  "weeks": {
+    "15": {
+      "week": 15,
+      "unit": {
+        "id": "w15",
+        "title": "기말고사 및 최종 발표",
+        "summary": "기말고사를 치르고 최종 발표를 진행합니다.",
+        "opens_day": 99,
+        "items": [
+          {
+            "id": "w15-final",
+            "type": "quiz",
+            "title": "기말고사",
+            "outcomes": [
+              "clo1",
+              "clo4"
+            ],
+            "estimated_minutes": 90,
+            "due_day": 105,
+            "grading": {
+              "max": 100,
+              "category": "final"
+            },
+            "quiz": {
+              "time_limit_minutes": 60,
+              "attempts": 1,
+              "grade_method": "highest"
+            },
+            "completion": {
+              "mode": "pass",
+              "pass_grade": 60
+            },
+            "questions": [
+              {
+                "type": "multichoice",
+                "text": "AI 학습플랫폼 도입 시 학교가 가장 먼저 검토해야 할 윤리·개인정보 쟁점은?",
+                "outcomes": [
+                  "clo4"
+                ],
+                "choices": [
+                  {
+                    "text": "학생 데이터 수집·이용의 법적 근거와 동의",
+                    "correct": true,
+                    "feedback": "맞습니다."
+                  },
+                  {
+                    "text": "플랫폼 로고 디자인"
+                  },
+                  {
+                    "text": "서버실 온도"
+                  },
+                  {
+                    "text": "교실 벽 색상"
+                  }
+                ]
+              },
+              {
+                "type": "multichoice",
+                "text": "개인정보 보호 원칙으로 적절하지 않은 것은?",
+                "outcomes": [
+                  "clo4"
+                ],
+                "choices": [
+                  {
+                    "text": "필요한 만큼 최소로 수집하지 않고 전수 수집한다",
+                    "correct": true,
+                    "feedback": "맞습니다."
+                  },
+                  {
+                    "text": "수집 목적을 명확히 고지한다"
+                  },
+                  {
+                    "text": "접근 권한을 제한한다"
+                  },
+                  {
+                    "text": "보관 기간을 정하고 파기한다"
+                  }
+                ]
+              },
+              {
+                "type": "multichoice",
+                "text": "AI 학습플랫폼의 구성 요소로 적절한 묶음은?",
+                "outcomes": [
+                  "clo1"
+                ],
+                "choices": [
+                  {
+                    "text": "학습 데이터, 모델, 사용자 인터페이스",
+                    "correct": true,
+                    "feedback": "맞습니다."
+                  },
+                  {
+                    "text": "교무실 가구, 운동장, 급식실"
+                  },
+                  {
+                    "text": "지구본, 현미경, 분필"
+                  },
+                  {
+                    "text": "도서관 좌석표, 시간표, 학급 문고"
+                  }
+                ]
+              },
+              {
+                "type": "truefalse",
+                "text": "학생 데이터는 익명화하면 동의 없이 무제한 활용해도 된다.",
+                "answer": false,
+                "outcomes": [
+                  "clo4"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "week_meta": {
+        "week": 15,
+        "unit_id": "w15",
+        "kind": "final",
+        "mode": "face_to_face"
+      }
+    }
+  }
+}

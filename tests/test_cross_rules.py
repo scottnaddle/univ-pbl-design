@@ -122,6 +122,40 @@ def test_D_SK_006_sub_questions_over_5(skeleton_data, input_data):
     assert "D-SK-006" in codes(vd._skeleton_cross_rules(data, input_data))
 
 
+def test_D_SK_007_clo_appears_first_in_review_week(skeleton_data, input_data):
+    # 7주(복습)에 CLO4를 넣고, CLO4를 본격적으로 다루는 9주(강의)·14주(팀)는 그대로 둔다.
+    data = copy.deepcopy(skeleton_data)
+    data["weeks"][6]["clo_ids"] = ["CLO4"]
+    issues = vd.validate_skeleton(data, input_data)
+    assert "D-SK-007" in codes(issues)
+    assert any(i.path == "$.weeks[week=7]" for i in issues if i.code == "D-SK-007")
+
+
+def test_D_SK_007_review_week_after_substantive_week_passes(skeleton_data, input_data):
+    # 10주(복습)에 CLO2·CLO4를 넣어도 각각 2~6주, 9주에서 이미 본격적으로 다뤘으므로 순서 오류가 아니다.
+    data = copy.deepcopy(skeleton_data)
+    data["weeks"][9]["kind"] = "review"
+    data["weeks"][9]["clo_ids"] = ["CLO2", "CLO4"]
+    issues = vd.validate_skeleton(data, input_data)
+    assert "D-SK-007" not in codes(issues)
+
+
+def test_D_SK_007_clo_only_in_review_weeks_passes(skeleton_data, input_data):
+    # 본격 주차가 아예 없는 CLO는 순서 비교 대상이 아니다(연결 여부는 D-SK-004의 몫).
+    data = copy.deepcopy(skeleton_data)
+    for w in data["weeks"]:
+        if w["week"] in (9, 14, 15):
+            w["clo_ids"] = [c for c in w["clo_ids"] if c != "CLO4"]
+    data["weeks"][6]["clo_ids"] = ["CLO1", "CLO4"]
+    data["weeks"][7]["clo_ids"] = ["CLO1", "CLO4"]
+    issues = vd.validate_skeleton(data, input_data)
+    assert "D-SK-007" not in codes(issues)
+
+
+def test_D_SK_007_sample_a_unchanged_passes(skeleton_data, input_data):
+    assert "D-SK-007" not in codes(vd.validate_skeleton(skeleton_data, input_data))
+
+
 # ---------------------------------------------------------------------------
 # 상세(detail)
 # ---------------------------------------------------------------------------
@@ -205,6 +239,19 @@ def test_D_DT_012_assessment_map_item_missing(detail_data, input_data):
     data = copy.deepcopy(detail_data)
     data["extensions"]["univ"]["assessment_map"]["midterm"]["item_ids"] = ["w08-nonexistent"]
     assert "D-DT-012" in codes(vd.validate_detail(data, input_data))
+
+
+def test_D_DT_013_clo_appears_first_in_review_week(detail_data, input_data, skeleton_data):
+    # 7주 복습 활동에 CLO4만 먼저 넣는다. 본격 주차(9주 윤리 강의 등)는 그대로.
+    data = copy.deepcopy(detail_data)
+    data["units"][6]["items"][0]["outcomes"] = ["clo4"]
+    issues = vd.validate_detail(data, input_data, skeleton_data)
+    assert "D-DT-013" in codes(issues)
+    assert any(i.path == "$.units[6]" for i in issues if i.code == "D-DT-013")
+
+
+def test_D_DT_013_sample_a_unchanged_passes(detail_data, input_data, skeleton_data):
+    assert "D-DT-013" not in codes(vd.validate_detail(detail_data, input_data, skeleton_data))
 
 
 # ---------------------------------------------------------------------------
