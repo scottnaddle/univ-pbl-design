@@ -6,6 +6,8 @@ CLI:
     python tools/validate_designer.py detail FILE --input INPUT [--skeleton SKEL]
     python tools/validate_designer.py all samples/sample-a [--json]
 
+주 단위 재생성·검증 루프는 `tools/validate_design_loop.py`(픽스처 기본)에 있다.
+
 종료 코드: 0 = 통과(오류 없음), 1 = 오류 있음. 경고는 종료 코드에 영향을 주지 않는다.
 라이브러리로도 쓴다: validate_input(data) -> list[Issue] 등.
 외부 네트워크 호출·LLM 호출 없음.
@@ -16,6 +18,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -41,9 +44,13 @@ class Issue:
     path: str
     message: str
     severity: str = "error"  # "error" | "warning"
+    week: int | None = None  # 주 단위로 귀속 가능한 경우 1부터. 문서 전체 문제면 None.
 
-    def to_dict(self) -> dict[str, str]:
-        return {"code": self.code, "path": self.path, "message": self.message, "severity": self.severity}
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {"code": self.code, "path": self.path, "message": self.message, "severity": self.severity}
+        if self.week is not None:
+            out["week"] = self.week
+        return out
 
 
 # ---------------------------------------------------------------------------
@@ -169,6 +176,53 @@ def _input_cross_rules(data: dict[str, Any]) -> list[Issue]:
 
 
 # ---------------------------------------------------------------------------
+# CLO 등장 순서 (뼈대·상세 공용)
+# ---------------------------------------------------------------------------
+
+# 성과를 본격적으로 다루는 주차 유형. 복습·평가는 여기에 넣지 않는다.
+SUBSTANTIVE_KINDS = frozenset({"lecture", "lab", "team", "presentation"})
+# 복습·평가 주차 유형. 이 주차에만 먼저 나오면 순서 오류다.
+REVIEW_KINDS = frozenset({"review", "midterm", "final"})
+
+
+def _clo_first_appearance_issues(
+    rows: list[tuple[int | None, str | None, list[str]]],
+    code: str,
+    path_for_week: Any,
+) -> list[Issue]:
+    """CLO가 본격 주차보다 앞선 복습·평가 주차에만 먼저 나오면 오류.
+
+    rows: (week, kind, clo_ids) 를 주차 순서대로.
+    """
+    issues: list[Issue] = []
+    first: dict[str, tuple[int | None, str | None]] = {}
+    substantive: dict[str, list[int | None]] = {}
+    for week, kind, clo_ids in rows:
+        for cid in clo_ids:
+            if cid not in first:
+                first[cid] = (week, kind)
+        if kind in SUBSTANTIVE_KINDS:
+            for cid in clo_ids:
+                substantive.setdefault(cid, []).append(week)
+
+    for cid, (week, kind) in sorted(first.items(), key=lambda kv: (kv[1][0] or 0, kv[0])):
+        if kind not in REVIEW_KINDS:
+            continue
+        later = substantive.get(cid)
+        if not later:
+            continue
+        issues.append(
+            Issue(
+                code,
+                path_for_week(week),
+                f"CLO '{cid}'가 본격적으로 다루는 주차({', '.join(f'{w}주' for w in later)})보다 앞선 "
+                f"{week}주({kind})에 먼저 나옵니다. 복습·평가 전에 강의·팀·발표 주차에서 먼저 다뤄야 합니다.",
+            )
+        )
+    return issues
+
+
+# ---------------------------------------------------------------------------
 # 뼈대(skeleton) 검사
 # ---------------------------------------------------------------------------
 
@@ -221,6 +275,9 @@ def _skeleton_cross_rules(data: dict[str, Any], input_data: dict[str, Any]) -> l
     if len(data.get("sub_questions", [])) > 5:
         issues.append(Issue("D-SK-006", "$.sub_questions", "sub_questions는 5개 이하여야 합니다."))
 
+    rows = [(w.get("week"), w.get("kind"), w.get("clo_ids", [])) for w in weeks]
+    issues.extend(_clo_first_appearance_issues(rows, "D-SK-007", lambda wk: f"$.weeks[week={wk}]"))
+
     return issues
 
 
@@ -234,7 +291,50 @@ def validate_detail(data: Any, input_data: Any, skeleton_data: Any = None) -> li
     issues = _schema_issues(schema, data, "D-DT-SCHEMA")
     if any(i.severity == "error" for i in issues):
         return issues
-    return issues + _detail_cross_rules(data, input_data, skeleton_data)
+    issues = issues + _detail_cross_rules(data, input_data, skeleton_data)
+    return _attribute_weeks(issues, data)
+
+
+# 활동 id / 문항 경로에서 주차를 되찾기 위한 패턴
+_UNIT_PATH_RE = re.compile(r"^\$\.units\[(\d+)\]")
+_WEEK_META_PATH_RE = re.compile(r"^\$\.extensions\.univ\.week_meta\[(\d+)\]")
+
+
+def _attribute_weeks(issues: list[Issue], data: dict[str, Any]) -> list[Issue]:
+    """검사 결과에 주차를 붙인다. 주차에 귀속되지 않으면 week=None으로 둔다.
+
+    활동 id는 `w<NN>-…`, 단원 id는 `w<NN>` 규약을 쓴다(§4 ID 규칙).
+    """
+    unit_week: dict[str, int] = {}
+    item_week: dict[str, int] = {}
+    for i, u in enumerate(data.get("units", [])):
+        week = i + 1
+        unit_id = u.get("id")
+        if isinstance(unit_id, str):
+            unit_week.setdefault(unit_id, week)
+        for it in u.get("items", []):
+            iid = it.get("id")
+            if isinstance(iid, str):
+                item_week.setdefault(iid, week)
+
+    for it in issues:
+        if it.week is not None:
+            continue
+        m = _UNIT_PATH_RE.match(it.path)
+        if m:
+            it.week = int(m.group(1)) + 1
+            continue
+        m = _WEEK_META_PATH_RE.match(it.path)
+        if m:
+            it.week = int(m.group(1)) + 1
+            continue
+        target = it.path.split("#", 1)[0]
+        if target in item_week:
+            it.week = item_week[target]
+            continue
+        if target in unit_week:
+            it.week = unit_week[target]
+    return issues
 
 
 def _detail_cross_rules(data: dict[str, Any], input_data: dict[str, Any], skeleton_data: Any) -> list[Issue]:
@@ -270,6 +370,8 @@ def _detail_cross_rules(data: dict[str, Any], input_data: dict[str, Any], skelet
         expected = f"w{i + 1:02d}"
         if u.get("id") != expected:
             issues.append(Issue("D-DT-002", f"$.units[{i}]", f"단원 id가 '{u.get('id')}'입니다. '{expected}'이어야 합니다."))
+        if not u.get("items"):
+            issues.append(Issue("D-DT-014", f"$.units[{i}]", f"주차 {i + 1} 단원에 활동이 없습니다(빈 주)."))
 
     if len(week_meta) != len(units):
         issues.append(Issue("D-DT-003", "$.extensions.univ.week_meta", f"week_meta 수({len(week_meta)})가 단원 수({len(units)})와 다릅니다."))
@@ -375,6 +477,23 @@ def _detail_cross_rules(data: dict[str, Any], input_data: dict[str, Any], skelet
         actual = canonical_sha256(input_data)
         if sha != actual:
             issues.append(Issue("D-DT-011", "$.extensions.univ.source_input_sha256", f"source_input_sha256({sha[:8]}…)이 입력 해시({actual[:8]}…)와 다릅니다."))
+
+    sk_weeks = (skeleton_data or {}).get("weeks", [])
+    rows: list[tuple[int | None, str | None, list[str]]] = []
+    for i, u in enumerate(units):
+        if i < len(week_meta):
+            kind = week_meta[i].get("kind")
+        elif i < len(sk_weeks):
+            kind = sk_weeks[i].get("kind")
+        else:
+            kind = None
+        oids: set[str] = set()
+        for it in u.get("items", []):
+            oids |= set(it.get("outcomes", []))
+            for q in it.get("questions", []):
+                oids |= set(q.get("outcomes", []))
+        rows.append((i + 1, kind, sorted(oids)))
+    issues.extend(_clo_first_appearance_issues(rows, "D-DT-013", lambda wk: f"$.units[{(wk or 1) - 1}]"))
 
     return issues
 
